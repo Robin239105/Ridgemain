@@ -15,14 +15,13 @@
     "migrate": "payload migrate",
     "migrate:create": "payload migrate:create",
     "setup": "node src/seed/setup-env.ts && payload migrate && npm run seed",
-    "vercel-build": "payload migrate && npm run seed && next build"
+    "vercel-build": "node src/seed/setup-env.ts && payload migrate && npm run seed && next build"
   },
   "dependencies": {
     "@payloadcms/db-sqlite": "^3.97.0",
     "@payloadcms/email-nodemailer": "^3.97.0",
     "@payloadcms/next": "^3.97.0",
     "@payloadcms/richtext-lexical": "^3.97.0",
-    "@payloadcms/storage-vercel-blob": "^3.97.0",
     "@payloadcms/ui": "^3.97.0",
     "@radix-ui/react-select": "^2.5.1",
     "@react-three/fiber": "^9.8.2",

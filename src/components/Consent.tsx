@@ -44,7 +44,7 @@ export function Consent({ gaId }: { gaId?: string | null }) {
         </>
       )}
       {(saved === null || reopened) && (
-        <section aria-label="Cookie choices" className="fixed inset-x-3 bottom-[5.5rem] z-50 rounded-2xl bg-main-deep p-5 text-white shadow-2xl sm:right-auto sm:left-5 sm:max-w-md md:bottom-5">
+        <section aria-label="Cookie choices" className="fixed inset-x-3 bottom-[5.5rem] z-50 rounded-2xl bg-main-deep ring-1 ring-white/40 p-5 text-white shadow-2xl sm:right-auto sm:left-5 sm:max-w-md md:bottom-5">
           <h2 className="text-lg">Can we count visits?</h2>
           <p className="mt-2 text-[0.95rem] leading-normal">
             Analytics cookies tell us which pages people use. They stay off unless you accept. Essential storage remembers this choice and your city. <Link href="/legal/cookies" className="link">Cookie policy</Link>

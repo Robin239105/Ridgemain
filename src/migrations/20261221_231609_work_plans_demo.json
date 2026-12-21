@@ -2296,21 +2296,6 @@
           "notNull": false,
           "autoincrement": false
         },
-        "prefix": {
-          "name": "prefix",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false,
-          "default": "''"
-        },
-        "_objectkey": {
-          "name": "_objectkey",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
         "updated_at": {
           "name": "updated_at",
           "type": "text",
@@ -3894,6 +3879,6 @@
   "internal": {
     "indexes": {}
   },
-  "id": "1a3fad37-80b8-42f2-b5d3-bfab2e9f075b",
+  "id": "eeae3a48-c896-434b-ba04-358d11b241bb",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

@@ -19,7 +19,7 @@ export function BookingForm({ services }: { services: ServiceOption[] }) {
   const [day, setDay] = useState('')
   const [window, setWindow] = useState<ArrivalWindow | ''>('')
   const [attempt, setAttempt] = useState(0)
-  const form = useForm(bookVisit, (r) => router.push(r.url))
+  const form = useForm(bookVisit, (r) => r.url && router.push(r.url))
 
   const areaId = area?.id
   // A refused booking means our list is out of date, so fetch it again.
@@ -38,6 +38,18 @@ export function BookingForm({ services }: { services: ServiceOption[] }) {
   const service = services.find((s) => s.id === serviceId)
   const validWindow = window && chosen?.windows.includes(window) ? window : ''
   const leaving = form.pending || form.state?.ok
+
+  if (form.state?.ok && !form.state.url) {
+    return (
+      <div role="status" className="max-w-[40rem] rounded-2xl bg-sky p-7 sm:p-10">
+        <h2 className="h-section">You’re booked in</h2>
+        <p className="lead mt-4">{service?.title} in {area.city}{chosen && `, ${formatDay(chosen.day)}`}{validWindow && `, ${arrivalWindows[validWindow]}`}.</p>
+        <p className="mt-4">Reference: <strong>{form.state.reference}</strong></p>
+        <p className="mt-4 text-muted">This is a demo, so nobody will visit. On a working site you’d also get an email and a private link to change or cancel.</p>
+        <Link href="/" className="btn btn-main mt-7">Back to the homepage</Link>
+      </div>
+    )
+  }
 
   return (
     <form ref={form.ref} onSubmit={form.onSubmit} noValidate className="grid gap-10 lg:grid-cols-[1fr_22rem] lg:gap-16">

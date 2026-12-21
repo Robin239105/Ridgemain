@@ -83,7 +83,7 @@ export async function getOpenDays(areaId: number): Promise<OpenDay[]> {
   return area?.active ? openDays(area) : []
 }
 
-export async function bookVisit(form: FormData): Promise<FormState<{ url: string }>> {
+export async function bookVisit(form: FormData): Promise<FormState<{ reference: string; url: string | null }>> {
   const input = await read(z.object({
     ...contact,
     service: id('Choose a service.'), area: id('Choose your city.'),
@@ -107,7 +107,8 @@ export async function bookVisit(form: FormData): Promise<FormState<{ url: string
       notify(data.email, `Your Ridgemain visit ${booking.reference}`, [`Hello ${data.name},`, `${found.service.title}: ${when}, at ${data.address}, ${data.postcode}.`, `View or cancel your booking: ${siteUrl}${url}`]),
       notify('office', `New booking ${booking.reference}: ${found.service.title}, ${found.area.city}`, [when, `${data.name}, ${data.phone}, ${data.email}`, `${data.address}, ${data.postcode}`, data.notes || 'No notes.']),
     ])
-    return { ok: true, url }
+    // Vercel's servers don't share a database, so the booking page might not find it. The form confirms it instead.
+    return { ok: true, reference: booking.reference!, url: process.env.VERCEL ? null : url }
   } catch (err) {
     // Raised when someone else claimed the last place between our check and the save.
     if (err instanceof ValidationError) return full()

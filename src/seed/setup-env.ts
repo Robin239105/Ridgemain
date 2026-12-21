@@ -3,16 +3,12 @@ import { existsSync, writeFileSync } from 'node:fs'
 
 const template = `# Long random string. Signs admin sessions.
 PAYLOAD_SECRET=${randomBytes(32).toString('hex')}
-DATABASE_URL=file:./ridgemain.db
-# Vercel only: set by the Turso and Blob integrations. Leave empty on your computer.
-TURSO_DATABASE_URL=
-TURSO_AUTH_TOKEN=
-BLOB_READ_WRITE_TOKEN=
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+# The public address, once the site has its own domain. Vercel addresses are found automatically.
+NEXT_PUBLIC_SITE_URL=
 
 # First admin account, created by the seed script
-SEED_ADMIN_EMAIL=admin@ridgemain.test
-SEED_ADMIN_PASSWORD=${randomBytes(12).toString('base64url')}
+SEED_ADMIN_EMAIL=${process.env.SEED_ADMIN_EMAIL || 'admin@ridgemain.test'}
+SEED_ADMIN_PASSWORD=${process.env.SEED_ADMIN_PASSWORD || randomBytes(12).toString('base64url')}
 
 # Optional. Without these, emails are written to the server log and not sent.
 SMTP_HOST=

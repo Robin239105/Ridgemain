@@ -257,8 +257,6 @@ export interface Media {
   alt: string;
   credit?: string | null;
   sourceUrl?: string | null;
-  prefix?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -919,8 +917,6 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   credit?: T;
   sourceUrl?: T;
-  prefix?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1055,7 +1051,7 @@ export interface Setting {
    */
   demo?: boolean | null;
   /**
-   * Your portfolio, WhatsApp or booking link. Appears in the demo notice.
+   * Your portfolio or WhatsApp link. Appears in the demo notice.
    */
   demoLink?: string | null;
   /**

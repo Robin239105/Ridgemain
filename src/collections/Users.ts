@@ -4,7 +4,8 @@ import { isAdmin, isAdminField, isStaff } from './access'
 export const Users: CollectionConfig = {
   slug: 'users',
   labels: { singular: 'Team member', plural: 'Team members' },
-  auth: { maxLoginAttempts: 6, lockTime: 10 * 60 * 1000 },
+  // Sessions are stored in the database, which Vercel's servers don't share, so they're off there.
+  auth: { maxLoginAttempts: 6, lockTime: 10 * 60 * 1000, useSessions: !process.env.VERCEL },
   admin: { group: 'Access', useAsTitle: 'name', defaultColumns: ['name', 'email', 'role'] },
   access: {
     read: isStaff,

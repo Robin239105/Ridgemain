@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Turbopack's disk cache makes compiling much slower on external drives.
   experimental: { turbopackFileSystemCacheForDev: false, turbopackFileSystemCacheForBuild: false },
+  // The hosted demo reads its content and photos from files made during the build.
+  outputFileTracingIncludes: { '/**': ['./ridgemain.db', './media/**/*', './.env'] },
+  outputFileTracingExcludes: { '/**': ['./src/seed/**/*', './.git/**/*'] },
   images: {
     formats: ['image/avif', 'image/webp'],
     localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/brand/**' }],

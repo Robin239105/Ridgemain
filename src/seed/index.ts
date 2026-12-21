@@ -102,7 +102,7 @@ await payload.updateGlobal({ slug: 'settings', context, data: {
   email: 'hello@ridgemain.test',
   notifyEmail: email,
   facebook: 'https://www.facebook.com/', instagram: 'https://www.instagram.com/', youtube: 'https://www.youtube.com/',
-  demo: true,
+  demo: true, demoLink: 'https://alaminrobin.com',
   horizonDays: 21, closedWeekdays: ['0'], todaySurcharge: 35,
   plumbingImage: media['trade-plumbing'], hvacImage: media['trade-hvac'], roofingImage: media['trade-roofing'],
   aboutImage: media['about-team'], workshopImage: media['about-workshop'], emergencyImage: media.emergency,
