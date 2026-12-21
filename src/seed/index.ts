@@ -13,7 +13,9 @@ import { bookable } from './samples'
 
 const payload = await getPayload({ config })
 const context = { skipRevalidate: true }
-const { SEED_ADMIN_EMAIL: email, SEED_ADMIN_PASSWORD: password } = process.env
+// Values pasted into a hosting dashboard often carry a stray space or line break.
+const email = process.env.SEED_ADMIN_EMAIL?.trim()
+const password = process.env.SEED_ADMIN_PASSWORD?.trim()
 
 // Settings are saved last, so a homepage title means an earlier run finished.
 if ((await payload.findGlobal({ slug: 'settings' })).heroTitle) {

@@ -24,7 +24,8 @@ export default buildConfig({
   sharp,
   editor: lexicalEditor(),
   db: sqliteAdapter({
-    client: { url: DATABASE_URL || databaseFile() },
+    // Vercel always uses the file its build made, even if a local DATABASE_URL was pasted into its settings.
+    client: { url: (!process.env.VERCEL && DATABASE_URL) || databaseFile() },
     migrationDir: path.resolve(dirname, 'migrations'),
     // Lets pages read while a booking is being written, and makes writers queue instead of failing.
     // Off on Vercel, where the build has to leave everything in one file.
