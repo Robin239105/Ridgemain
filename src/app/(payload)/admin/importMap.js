@@ -27,6 +27,7 @@ import { AdminLogo as AdminLogo_81fda60f3e3709e861f40982a767707d } from '../../.
 import { ViewSite as ViewSite_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
 import { Overview as Overview_50056eb966237e51038cb651e847dbf5 } from '../../../components/admin/Overview'
 import { LoginIntro as LoginIntro_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
+import { ShowPassword as ShowPassword_cd35eeaf511e69708de4f841c915b2a8 } from '../../../components/admin/ShowPassword'
 import { NavBrand as NavBrand_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -61,6 +62,7 @@ export const importMap = {
   "/components/admin/Brand#ViewSite": ViewSite_81fda60f3e3709e861f40982a767707d,
   "/components/admin/Overview#Overview": Overview_50056eb966237e51038cb651e847dbf5,
   "/components/admin/Brand#LoginIntro": LoginIntro_81fda60f3e3709e861f40982a767707d,
+  "/components/admin/ShowPassword#ShowPassword": ShowPassword_cd35eeaf511e69708de4f841c915b2a8,
   "/components/admin/Brand#NavBrand": NavBrand_81fda60f3e3709e861f40982a767707d,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

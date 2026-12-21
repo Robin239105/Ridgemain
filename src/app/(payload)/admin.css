@@ -111,3 +111,10 @@ html h1, html h2, html h3 { font-weight: 700; font-stretch: 112%; letter-spacing
   .rm-day a { grid-template-columns: 1fr 1fr; gap: 0.25rem 1rem; }
   .rm-day a > :last-child { text-align: left; }
 }
+
+/* Show password button on the login page */
+:has(> .rm-show-password) { position: relative; }
+:has(> .rm-show-password) > input { padding-right: 3rem; }
+.rm-show-password { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 2.75rem; height: 100%; padding: 0; border: 0; background: none; color: var(--theme-elevation-600); cursor: pointer; }
+.rm-show-password:hover { color: var(--theme-elevation-1000); }
+.rm-show-password:focus-visible { outline: 2px solid #0b5b3e; outline-offset: -4px; border-radius: 6px; }

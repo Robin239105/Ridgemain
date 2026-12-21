@@ -1,0 +1,5 @@
+{
+  "email": "admin@ridgemain.test",
+  "salt": "3b1aeddca0ed7a868f6b87f2f9c57d1fb78dc848760c544142c1fd28ae14d475",
+  "hash": "pbkdf2-sha256-v1:0e990e628d68fbb0bc14aef0ca0f5d3c665eb1c6f8459ffd3dde2b8cc1331de1"
+}

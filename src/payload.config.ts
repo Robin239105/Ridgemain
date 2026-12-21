@@ -52,7 +52,7 @@ export default buildConfig({
     components: {
       beforeDashboard: ['/components/admin/Overview#Overview'],
       graphics: { Logo: '/components/admin/Brand#AdminLogo', Icon: '/components/admin/Brand#AdminIcon' },
-      beforeLogin: ['/components/admin/Brand#LoginIntro'],
+      beforeLogin: ['/components/admin/Brand#LoginIntro', '/components/admin/ShowPassword#ShowPassword'],
       beforeNavLinks: ['/components/admin/Brand#NavBrand'],
       afterNavLinks: ['/components/admin/Brand#ViewSite'],
     },

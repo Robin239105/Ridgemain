@@ -15,7 +15,8 @@
     "migrate": "payload migrate",
     "migrate:create": "payload migrate:create",
     "setup": "node src/seed/setup-env.ts && payload migrate && npm run seed",
-    "vercel-build": "node src/seed/setup-env.ts && payload migrate && npm run seed && next build"
+    "vercel-build": "node src/seed/setup-env.ts && payload migrate && npm run seed && next build",
+    "save-login": "node src/seed/save-login.ts"
   },
   "dependencies": {
     "@payloadcms/db-sqlite": "^3.97.0",

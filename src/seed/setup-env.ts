@@ -18,13 +18,6 @@ SMTP_PASS=
 SMTP_FROM=
 `
 
-if (process.env.VERCEL) {
-  const missing = ['SEED_ADMIN_EMAIL', 'SEED_ADMIN_PASSWORD'].filter((name) => !process.env[name]?.trim())
-  console.log(missing.length
-    ? `ADMIN LOGIN: ${missing.join(' and ')} missing from this build. Set this in Vercel under Settings, Environment Variables, for Production, then redeploy.`
-    : 'ADMIN LOGIN: using SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD from the Vercel settings.')
-}
-
 // Creates .env once, with fresh secrets. Never touches an existing file.
 if (existsSync('.env')) {
   console.log('.env already exists, leaving it as it is.')

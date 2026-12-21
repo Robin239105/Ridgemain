@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import config from '@payload-config'
 import { convertMarkdownToLexical, editorConfigFactory } from '@payloadcms/richtext-lexical'
@@ -29,7 +30,14 @@ const editorConfig = await editorConfigFactory.default({ config: payload.config 
 const rich = (markdown: string) => convertMarkdownToLexical({ editorConfig, markdown: markdown.trim() }) as never
 const texts = (items: string[]) => items.map((text) => ({ text }))
 
-await payload.create({ collection: 'users', data: { name: 'Site admin', email, password, role: 'admin' }, context })
+if (process.env.VERCEL && existsSync('src/seed/hosted-login.json')) {
+  // The hosted site gets the same login as the owner's computer, from its hash. See save-login.ts.
+  const login = JSON.parse(readFileSync('src/seed/hosted-login.json', 'utf8'))
+  await payload.db.create({ collection: 'users', data: { name: 'Site admin', role: 'admin', ...login } })
+  console.log(`ADMIN LOGIN: ${login.email}, with the password saved by npm run save-login.`)
+} else {
+  await payload.create({ collection: 'users', data: { name: 'Site admin', email, password, role: 'admin' }, context })
+}
 
 const media: Record<string, number> = {}
 for (const [key, { file, ...data }] of Object.entries(images)) {

@@ -20,7 +20,7 @@ Import the repository in Vercel and press **Deploy**. No database, storage or se
 
 The hosted copy is for showing. Forms and admin edits work, but they're temporary and can disappear at any moment. To change the site for good, edit the files in `src/seed/content`, push, and Vercel rebuilds it.
 
-To open the admin panel on the hosted site, add `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` under **Settings, Environment Variables**, redeploy, then go to `/admin`. Without them the login gets a random password.
+The hosted admin panel at `/admin` uses the same login as your computer. To change it: change the password in the local admin under Team members, run `npm run save-login`, and push. Only a hash of the password is stored here, so always use a long random one.
 
 ## Search engines
 
