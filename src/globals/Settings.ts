@@ -41,9 +41,8 @@ export const Settings: GlobalConfig = {
       image('aboutImage', 'About page, main'), image('workshopImage', 'About page, second'),
       image('emergencyImage', 'Emergency page'), image('contactImage', 'Contact page'), image('quoteImage', 'Quote page'),
     ] },
-    { label: 'Demo', fields: [
-      { name: 'demo', label: 'This is a demo website', type: 'checkbox', defaultValue: false, admin: { description: 'Shows a notice on every page and asks search engines not to list the site. Turn off for a real business.' } },
-      { ...url('demoLink', 'Link for people who want a site like this'), admin: { description: 'Your portfolio or WhatsApp link. Appears in the demo notice.' } } as Field,
+    { label: 'Search engines', fields: [
+      { name: 'hideFromSearch', label: 'Hide this site from search engines', type: 'checkbox', defaultValue: false, admin: { description: 'Asks Google and others not to list the site.' } },
     ] },
     { label: 'Analytics', fields: [
       { name: 'gaId', label: 'Google Analytics ID', type: 'text', admin: { description: 'Looks like G-ABC123. Loads only after a visitor accepts analytics cookies.' },

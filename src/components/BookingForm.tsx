@@ -45,7 +45,7 @@ export function BookingForm({ services }: { services: ServiceOption[] }) {
         <h2 className="h-section">You’re booked in</h2>
         <p className="lead mt-4">{service?.title} in {area.city}{chosen && `, ${formatDay(chosen.day)}`}{validWindow && `, ${arrivalWindows[validWindow]}`}.</p>
         <p className="mt-4">Reference: <strong>{form.state.reference}</strong></p>
-        <p className="mt-4 text-muted">This is a demo, so nobody will visit. On a working site you’d also get an email and a private link to change or cancel.</p>
+        <p className="mt-4 text-muted">Keep this reference. If your plans change, call {area.phone}.</p>
         <Link href="/" className="btn btn-main mt-7">Back to the homepage</Link>
       </div>
     )

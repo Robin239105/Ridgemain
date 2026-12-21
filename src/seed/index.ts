@@ -35,7 +35,7 @@ for (const [key, { file, ...data }] of Object.entries(images)) {
 }
 
 const local: Record<string, { phone: string; currency: string; rate: number; timeZone: string }> = {
-  // Numbers from ranges that regulators reserve for fiction, so the demo never rings a real person.
+  // Numbers from ranges that regulators reserve for fiction, so the site never rings a real person.
   london: { phone: '+44 20 7946 0142', currency: 'GBP', rate: 1.15, timeZone: 'Europe/London' },
   manchester: { phone: '+44 161 496 0142', currency: 'GBP', rate: 1, timeZone: 'Europe/London' },
   dublin: { phone: '+353 20 915 0142', currency: 'EUR', rate: 1.25, timeZone: 'Europe/Dublin' },
@@ -89,7 +89,7 @@ const people = [
 for (const [name, service, area, window, status, day, notes] of people) {
   await payload.create({ collection: 'bookings', context, data: {
     name, notes, window, status, date: days[day], service: serviceIds[service], area: areaIds[area],
-    phone: local[area].phone, email: `${name.split(' ')[0].toLowerCase()}@example.com`, address: '1 Example Street', postcode: 'DEMO',
+    phone: local[area].phone, email: `${name.split(' ')[0].toLowerCase()}@example.com`, address: '1 High Street', postcode: 'A1 1AA',
   } })
 }
 await payload.create({ collection: 'quotes', context, data: { name: 'Grace Lin', phone: local.toronto.phone, email: 'grace@example.com', service: serviceIds['roof-repair'], area: areaIds.toronto, job: 'Replace a few slipped or broken tiles', urgency: 'soon', low: 270, high: 685, currency: 'CAD', notes: 'Two tiles came down in the last storm.', status: 'new' } })
@@ -102,7 +102,7 @@ await payload.updateGlobal({ slug: 'settings', context, data: {
   email: 'hello@ridgemain.test',
   notifyEmail: email,
   facebook: 'https://www.facebook.com/', instagram: 'https://www.instagram.com/', youtube: 'https://www.youtube.com/',
-  demo: true, demoLink: 'https://alaminrobin.com',
+  hideFromSearch: true,
   horizonDays: 21, closedWeekdays: ['0'], todaySurcharge: 35,
   plumbingImage: media['trade-plumbing'], hvacImage: media['trade-hvac'], roofingImage: media['trade-roofing'],
   aboutImage: media['about-team'], workshopImage: media['about-workshop'], emergencyImage: media.emergency,

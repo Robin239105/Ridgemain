@@ -1047,13 +1047,9 @@ export interface Setting {
   contactImage?: (number | null) | Media;
   quoteImage?: (number | null) | Media;
   /**
-   * Shows a notice on every page and asks search engines not to list the site. Turn off for a real business.
+   * Asks Google and others not to list the site.
    */
-  demo?: boolean | null;
-  /**
-   * Your portfolio or WhatsApp link. Appears in the demo notice.
-   */
-  demoLink?: string | null;
+  hideFromSearch?: boolean | null;
   /**
    * Looks like G-ABC123. Loads only after a visitor accepts analytics cookies.
    */
@@ -1092,8 +1088,7 @@ export interface SettingsSelect<T extends boolean = true> {
   emergencyImage?: T;
   contactImage?: T;
   quoteImage?: T;
-  demo?: T;
-  demoLink?: T;
+  hideFromSearch?: T;
   gaId?: T;
   updatedAt?: T;
   createdAt?: T;

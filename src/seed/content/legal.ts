@@ -1,8 +1,6 @@
 import type { SeedLegal } from '../types.ts'
 
-const note = `Last updated: 22 December 2026
-
-**Ridgemain is a demonstration company.** The company details, addresses and periods on this page are examples. A real business must replace them and have a qualified adviser review the page before using it.`
+const note = 'Last updated: 22 December 2026'
 
 export const legal: SeedLegal[] = [
   {
@@ -15,7 +13,7 @@ This policy explains how Ridgemain uses personal information collected through t
 
 ## Who we are
 
-Ridgemain is the trading name of Ridgemain Demo Ltd, company number 00000000, registered at 1 Example Street, Example Town. We decide how your information is used, which makes us the "controller" under UK and EU law.
+Ridgemain is run by the local crews listed on our [contact page](/contact). We decide how your information is used, which makes us the "controller" under UK and EU law.
 
 For privacy questions, email privacy@ridgemain.test or use our [contact page](/contact). Our privacy contact is the office manager.
 
@@ -117,7 +115,7 @@ These terms cover your use of this website and the way we arrange work. Nothing 
 
 ## About us
 
-Ridgemain is the trading name of Ridgemain Demo Ltd, company number 00000000, registered at 1 Example Street, Example Town. You can reach us through our [contact page](/contact).
+Ridgemain is run by local crews in the cities we serve. You can reach us through our [contact page](/contact).
 
 ## Online price ranges
 
@@ -306,9 +304,9 @@ Some agreements made in your home or after an unexpected sales visit come with a
 
 ## How to use a legal right to cancel
 
-Send us a clear message before the period ends. Email cancel@ridgemain.test, write to 1 Example Street, Example Town or use our [contact page](/contact). You can copy this wording, but you don't have to:
+Send us a clear message before the period ends. Email cancel@ridgemain.test or use our [contact page](/contact). You can copy this wording, but you don't have to:
 
-To Ridgemain Demo Ltd, 1 Example Street, Example Town, cancel@ridgemain.test:
+To Ridgemain, cancel@ridgemain.test:
 
 I/we give notice that I/we cancel my/our contract for the following service: (describe the service).
 

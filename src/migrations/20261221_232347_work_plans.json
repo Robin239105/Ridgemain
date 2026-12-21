@@ -3664,20 +3664,13 @@
           "notNull": false,
           "autoincrement": false
         },
-        "demo": {
-          "name": "demo",
+        "hide_from_search": {
+          "name": "hide_from_search",
           "type": "integer",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false,
           "default": false
-        },
-        "demo_link": {
-          "name": "demo_link",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
         },
         "ga_id": {
           "name": "ga_id",
@@ -3879,6 +3872,6 @@
   "internal": {
     "indexes": {}
   },
-  "id": "eeae3a48-c896-434b-ba04-358d11b241bb",
+  "id": "4b6ada9a-0d26-45e7-908b-5b2d45202ffd",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

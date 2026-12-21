@@ -22,9 +22,9 @@ The hosted copy is for showing. Forms and admin edits work, but they're temporar
 
 To open the admin panel on the hosted site, add `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` under **Settings, Environment Variables**, redeploy, then go to `/admin`. Without them the login gets a random password.
 
-## Demo mode
+## Search engines
 
-**Admin, Site settings, Demo** controls the notice at the top of every page, its "Get a site like this" link, and whether search engines may list the site.
+The site asks search engines not to list it. Change that in **Admin, Site settings, Search engines**.
 
 ## What lives where
 
@@ -43,8 +43,8 @@ After changing a collection, run `npm run generate:types` and `npm run migrate:c
 
 ## Before going live
 
-1. Turn off demo mode. Replace the demo phone numbers (reserved fictional ranges), prices, reviews, finished jobs and social links.
-2. Replace the example company details in the legal pages and have them reviewed.
+1. Turn off **Hide this site from search engines**. Replace the phone numbers (reserved fictional ranges), prices, reviews, finished jobs and social links.
+2. Add the company details to the legal pages and have them reviewed.
 3. Set `NEXT_PUBLIC_SITE_URL` and the `SMTP_*` values in `.env`. Without SMTP, emails only appear in the server log.
 4. Use a server with a persistent disk, not Vercel: `ridgemain.db` and `media/` are files. Back both up.
 5. Run behind a proxy that sets `X-Forwarded-For` itself, because the form rate limit relies on it.

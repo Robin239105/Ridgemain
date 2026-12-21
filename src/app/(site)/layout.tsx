@@ -17,7 +17,7 @@ const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 }
 export async function generateMetadata(): Promise<Metadata> {
-  return (await getSettings()).demo ? { ...metadata, robots: { index: false, follow: false } } : metadata
+  return (await getSettings()).hideFromSearch ? { ...metadata, robots: { index: false, follow: false } } : metadata
 }
 export const viewport: Viewport = { themeColor: '#0b5b3e' }
 
@@ -28,12 +28,6 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       <body>
         <a href="#main" className="sr-only z-50 bg-white p-4 font-bold focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Skip to content</a>
         <AreaProvider areas={areas.map(areaOption)}>
-          {settings.demo && (
-            <aside aria-label="Demo notice" className="bg-ink px-5 py-2.5 text-center text-[0.95rem] text-white">
-              Demo website. Ridgemain isn’t a real company, so please don’t enter real personal details.
-              {settings.demoLink && <> <a href={settings.demoLink} className="link whitespace-nowrap">Get a site like this</a></>}
-            </aside>
-          )}
           {settings.announcement && <p className="bg-main-deep px-5 py-2.5 text-center text-[0.95rem] text-white">{settings.announcement}</p>}
           <Header services={services.map(({ trade, slug, title }) => ({ trade, slug, title }))} />
           <main id="main">{children}</main>
